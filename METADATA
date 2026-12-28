@@ -12,18 +12,18 @@ third_party {
   license_type: BY_EXCEPTION_ONLY
   license_note: "contains GFDL documentation"
   security {
-    tag: "NVD-CPE2.3:cpe:/a:libexpat_project:libexpat:2.7.1"
+    tag: "NVD-CPE2.3:cpe:/a:libexpat_project:libexpat:2.11.0"
   }
   last_upgrade_date {
-    year: 2025
-    month: 4
-    day: 8
+    year: 2026
+    month: 12
+    day: 27
   }
   homepage: "https://github.com/libexpat/libexpat/"
   identifier {
     type: "Git"
     value: "https://github.com/libexpat/libexpat/"
-    version: "f9a3eeb3e09fbea04b1c451ffc422ab2f1e45744"
-    closest_version: "R_2_7_1"
+    version: "bbdb35e85b68284cb20ad8876c56e9b80175babb"
+    closest_version: "R_2_11_0"
   }
 }

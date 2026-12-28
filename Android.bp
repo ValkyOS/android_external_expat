@@ -47,6 +47,7 @@ cc_library {
     sdk_version: "26",
 
     srcs: [
+        "expat/lib/xcs.c",
         "expat/lib/xmlparse.c",
         "expat/lib/xmlrole.c",
         "expat/lib/xmltok.c",
@@ -68,17 +69,31 @@ cc_library {
     ],
 
     target: {
-        darwin: {
-            cflags: ["-fno-common"],
-        },
-        windows: {
-            enabled: true,
-        },
+        // Match the entropy sources selected by expat_config.h and xmlparse.c.
+        // Bionic uses arc4random_buf even for SDK targets below API 28.
         android: {
+            srcs: ["expat/lib/random_arc4random_buf.c"],
             sanitize: {
                 integer_overflow: true,
                 misc_undefined: ["bounds"],
             },
+        },
+        linux_bionic: {
+            srcs: ["expat/lib/random_arc4random_buf.c"],
+        },
+        linux_glibc: {
+            srcs: ["expat/lib/random_dev_urandom.c"],
+        },
+        linux_musl: {
+            srcs: ["expat/lib/random_getrandom.c"],
+        },
+        darwin: {
+            srcs: ["expat/lib/random_arc4random_buf.c"],
+            cflags: ["-fno-common"],
+        },
+        windows: {
+            srcs: ["expat/lib/random_rand_s.c"],
+            enabled: true,
         },
     },
 
